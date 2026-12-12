@@ -2,7 +2,15 @@ const $=s=>document.querySelector(s)
 const nav=$('nav'),menu=$('#menu'),book=$('dialog'),hero=$('.hero'),portrait=$('.portrait')
 const reduced=matchMedia(previewMotion?'not all':'(prefers-reduced-motion: reduce)'),mobile=matchMedia('(max-width:600px)')
 function introStart(){
- if(reduced.matches||document.hidden)return
+ if(document.hidden)return
+ if(reduced.matches){
+  if(mode!=='off'&&!hero.dataset.revealed){
+   hero.dataset.revealed='yes'
+   hero.querySelectorAll('h1 span').forEach((letter,i)=>letter.animate([{opacity:.12},{opacity:1}],{duration:620,delay:100+i*100,fill:'backwards',easing:'ease-out'}))
+   hero.querySelector('.intro p').animate([{opacity:.35},{opacity:1}],{duration:640,delay:380,fill:'backwards'})
+  }
+  return
+ }
  hero.classList.add('play','waiting')
  requestAnimationFrame(()=>requestAnimationFrame(()=>{
   if(!document.hidden)hero.classList.remove('waiting')

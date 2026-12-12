@@ -7,7 +7,8 @@
 <meta property="og:title" content="GRANAT — студия красоты"><meta property="og:description" content="Старый Оскол, мкр. Королёва, 1А"><meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%237a0916'/%3E%3Ctext x='7' y='31' fill='white' font-size='32'%3EG%3C/text%3E%3C/svg%3E">
 <script>
-const previewMotion=['localhost','127.0.0.1'].includes(location.hostname)&&new URLSearchParams(location.search).get('motion')!=='off'
+const mode=new URLSearchParams(location.search).get('motion')
+const previewMotion=mode==='on'||(['localhost','127.0.0.1'].includes(location.hostname)&&mode!=='off')
 if(previewMotion)document.documentElement.classList.add('preview')
 </script>
 <style>@style</style></head>
