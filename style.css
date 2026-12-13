@@ -19,3 +19,9 @@ dialog{background:#fcf6ef;color:inherit;border:0;padding:55px 36px 32px;width:mi
 :focus-visible{outline-color:currentColor;outline-width:3px}
 h1{margin-left:0}
 .cta:focus-visible{outline-color:#52111b}.hero .cta:focus-visible{outline-color:#fff7eb}
+@media(min-width:741px) and (aspect-ratio > 7/10){
+ header nav{position:relative;left:auto;translate:none;white-space:nowrap}
+ header{gap:16px}
+}
+@media(max-width:840px){.phone span{display:none}.phone{width:44px}}
+@media(max-width:360px){.logo{font-size:15px;letter-spacing:.14em}.portfolio-back svg{display:none}}
